@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow | AI Productivity Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background glowing orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class='bx bx-brain'></i>
+                <span>FocusFlow</span>
+                <i class='bx bx-x toggle-close' id="sidebarClose"></i>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="active"><a href="#dashboard"><i class='bx bx-grid-alt'></i><span>Dashboard</span></a></li>
+                <li><a href="#tasks"><i class='bx bx-task'></i><span>Tasks</span></a></li>
+                <li><a href="#pomodoro"><i class='bx bx-timer'></i><span>Pomodoro</span></a></li>
+                <li><a href="#routine"><i class='bx bx-calendar-star'></i><span>AI Routine</span></a></li>
+                <li><a href="#analytics"><i class='bx bx-bar-chart-alt-2'></i><span>Analytics</span></a></li>
+                <li><a href="#quotes"><i class='bx bxs-quote-right'></i><span>Quotes</span></a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="premium-ad" id="premiumAd" style="position: relative;">
+                    <i class='bx bx-x' id="closeAdBtn" title="Cancel" style="position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 1.25rem; color: var(--text-secondary); transition: 0.3s;"></i>
+                    <i class='bx bx-rocket'></i>
+                    <p>Upgrade to Pro</p>
+                    <button class="btn-sm">Get Pro</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="topbar">
+                <div class="left-topbar">
+                    <i class='bx bx-menu' id="sidebarOpen"></i>
+                    <div class="search-box">
+                        <i class='bx bx-search'></i>
+                        <input type="text" placeholder="Search tasks...">
+                    </div>
+                </div>
+                
+                <div class="right-topbar">
+                    <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">
+                        <i class='bx bx-moon'></i>
+                    </button>
+                    <div class="notification">
+                        <i class='bx bx-bell'></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="profile">
+                        <img src="https://ui-avatars.com/api/?name=Student&background=8B5CF6&color=fff" alt="Profile">
+                        <div class="profile-info">
+                            <span class="name">Student</span>
+                            <span class="role">Free Plan</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SPA Content Wrapper -->
+            <div class="content-wrapper">
+
+                <!-- 1. Dashboard Overview -->
+                <div id="dashboard" class="page-section active">
+                    <div class="header-section fade-in">
+                        <div>
+                            <h1 class="page-title">Welcome back, Student! 👋</h1>
+                            <p class="page-subtitle">Here is your productivity overview for today.</p>
+                        </div>
+                    </div>
+
+                    <section class="stats-grid">
+                        <div class="stat-card fade-in" style="--delay: 0.1s">
+                            <div class="stat-icon" style="background: rgba(139, 92, 246, 0.2); color: var(--primary);">
+                                <i class='bx bx-check-circle'></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Completed Tasks</h3>
+                                <h2>0</h2>
+                                <p class="trend positive"><i class='bx bx-up-arrow-alt'></i> Task Progress</p>
+                            </div>
+                        </div>
+                        <div class="stat-card fade-in" style="--delay: 0.2s; position: relative;">
+                            <div class="stat-icon" style="background: rgba(6, 182, 212, 0.2); color: var(--secondary);">
+                                <i class='bx bx-time-five'></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Focus Hours</h3>
+                                <h2>0.0h</h2>
+                                <p class="trend positive"><i class='bx bx-up-arrow-alt'></i> Time Tracked</p>
+                            </div>
+                            <i class='bx bx-reset' id="resetFocusHours" title="Reset Focus Hours" style="position: absolute; top: 15px; right: 15px; cursor: pointer; color: var(--text-secondary); transition: 0.3s; font-size: 1.2rem;"></i>
+                        </div>
+                        <div class="stat-card fade-in" style="--delay: 0.3s">
+                            <div class="stat-icon" style="background: rgba(34, 197, 94, 0.2); color: var(--success);">
+                                <i class='bx bx-trending-up'></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Productivity Score</h3>
+                                <h2>0%</h2>
+                                <div class="progress-bar"><div class="progress" style="width: 0%; background: var(--success);"></div></div>
+                            </div>
+                        </div>
+                        <div class="stat-card fade-in" style="--delay: 0.4s">
+                            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.2); color: var(--warning);">
+                                <i class='bx bxs-flame'></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Study Streak</h3>
+                                <h2>5 Days</h2>
+                                <p class="trend neutral"><i class='bx bx-minus'></i> Keep it up!</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 2. Tasks Page -->
+                <div id="tasks" class="page-section">
+                    <div class="header-section fade-in">
+                        <div>
+                            <h1 class="page-title">Task Management</h1>
+                            <p class="page-subtitle">Organize and track your daily tasks.</p>
+                        </div>
+                    </div>
+                    
+                    <section class="tasks-section glass-card fade-in" style="max-width: 900px;">
+                        <div class="section-header">
+                            <h2>My Tasks</h2>
+                            <div class="task-filters">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="pending">Pending</button>
+                                <button class="filter-btn" data-filter="completed">Done</button>
+                            </div>
+                        </div>
+                        <div class="task-input-container">
+                            <input type="text" id="taskInput" placeholder="Add a new task...">
+                            <button id="addTaskBtn" class="btn-primary"><i class='bx bx-plus'></i> Add</button>
+                        </div>
+                        <ul class="task-list" id="taskList" style="max-height: 500px;">
+                            <!-- Tasks will be injected here -->
+                        </ul>
+                    </section>
+                </div>
+
+                <!-- 3. Pomodoro Timer Page -->
+                <div id="pomodoro" class="page-section">
+                    <div class="header-section fade-in">
+                        <div>
+                            <h1 class="page-title">Focus Timer</h1>
+                            <p class="page-subtitle">Boost your productivity with the Pomodoro technique.</p>
+                        </div>
+                    </div>
+
+                    <section class="pomodoro-section glass-card fade-in" style="max-width: 600px; margin: 0 auto; text-align: center;">
+                        <div class="pomodoro-container" style="padding: 4rem 0;">
+                            <div class="timer-display" style="width: 300px; height: 300px; margin-bottom: 3rem;">
+                                <svg class="progress-ring" width="300" height="300">
+                                    <circle class="progress-ring__circle" stroke="rgba(255,255,255,0.1)" stroke-width="12" fill="transparent" r="135" cx="150" cy="150"/>
+                                    <circle class="progress-ring__path" id="timerProgress" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" fill="transparent" r="135" cx="150" cy="150"/>
+                                </svg>
+                                <div class="time-left" id="timeLeft" style="font-size: 4.5rem;">25:00</div>
+                                <div class="timer-mode" id="timerMode">Focus Session</div>
+                            </div>
+                            <div class="timer-controls" style="justify-content: center; gap: 2rem;">
+                                <button class="icon-btn" id="resetTimer" aria-label="Reset Timer" style="width: 50px; height: 50px; font-size: 1.5rem;"><i class='bx bx-reset'></i></button>
+                                <button class="btn-primary play-btn" id="toggleTimer" style="width: 80px; height: 80px; font-size: 3rem;"><i class='bx bx-play'></i></button>
+                                <button class="icon-btn" id="nextTimer" aria-label="Skip Timer" style="width: 50px; height: 50px; font-size: 1.5rem;"><i class='bx bx-skip-next'></i></button>
+                            </div>
+                            <div class="session-counter" style="margin-top: 1.5rem; font-size: 1.1rem;">
+                                Session: <span id="sessionCount">1</span>/4
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 4. AI Routine Page -->
+                <div id="routine" class="page-section">
+                    <div class="header-section fade-in">
+                        <div>
+                            <h1 class="page-title"><i class='bx bx-bot'></i> AI Routine</h1>
+                            <p class="page-subtitle">Generate an optimized study plan based on your goals.</p>
+                        </div>
+                    </div>
+
+                    <section class="routine-section glass-card fade-in">
+                        <div class="routine-form">
+                            <div class="form-group">
+                                <label for="subjects">Subjects (comma separated)</label>
+                                <input type="text" id="subjects" placeholder="Math, Physics, English">
+                            </div>
+                            <div class="form-group">
+                                <label for="studyHours">Available Study Hours</label>
+                                <input type="number" id="studyHours" placeholder="e.g. 4" min="1" max="16">
+                            </div>
+                            <div class="form-group">
+                                <label for="examDate">Next Exam Date</label>
+                                <input type="date" id="examDate">
+                            </div>
+                            <button class="btn-primary" id="generateRoutineBtn">Generate Routine <i class='bx bx-magic-wand'></i></button>
+                        </div>
+                        
+                        <div class="routine-result" id="routineResult" style="display: none; margin-top: 2rem;">
+                            <!-- Generated routine cards -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 5. Analytics Page -->
+                <div id="analytics" class="page-section">
+                    <div class="header-section fade-in">
+                        <div>
+                            <h1 class="page-title">Analytics</h1>
+                            <p class="page-subtitle">Track your productivity trends and weekly progress.</p>
+                        </div>
+                    </div>
+
+                    <section class="analytics-section glass-card fade-in" style="max-width: 900px;">
+                        <div class="section-header">
+                            <h2>Weekly Progress</h2>
+                        </div>
+                        <div class="analytics-chart">
+                            <div class="chart-bar"><div class="bar-fill" style="height: 40%; background: var(--primary);"></div><span class="day">Mon</span></div>
+                            <div class="chart-bar"><div class="bar-fill" style="height: 70%; background: var(--secondary);"></div><span class="day">Tue</span></div>
+                            <div class="chart-bar"><div class="bar-fill" style="height: 100%; background: var(--success);"></div><span class="day">Wed</span></div>
+                            <div class="chart-bar"><div class="bar-fill" style="height: 30%; background: var(--warning);"></div><span class="day">Thu</span></div>
+                            <div class="chart-bar"><div class="bar-fill" style="height: 60%; background: var(--highlight);"></div><span class="day">Fri</span></div>
+                            <div class="chart-bar"><div class="bar-fill" style="height: 90%; background: var(--primary);"></div><span class="day">Sat</span></div>
+                            <div class="chart-bar"><div class="bar-fill" style="height: 50%; background: var(--secondary);"></div><span class="day">Sun</span></div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 6. Quotes Page -->
+                <div id="quotes" class="page-section">
+                    <div class="header-section fade-in">
+                        <div>
+                            <h1 class="page-title">Daily Inspiration</h1>
+                            <p class="page-subtitle">Stay motivated and focused on your goals.</p>
+                        </div>
+                    </div>
+
+                    <section class="quotes-section glass-card fade-in">
+                        <div class="quote-container-large" id="quoteContainer">
+                            <i class='bx bxs-quote-left quote-icon'></i>
+                            <h2 id="quoteTextLarge">"The secret of getting ahead is getting started."</h2>
+                            <button class="btn-primary" id="newQuoteBtn" style="margin-top: 2rem;">New Quote <i class='bx bx-refresh'></i></button>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
